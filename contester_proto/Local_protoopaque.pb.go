@@ -23,6 +23,59 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type IsolationProfile int32
+
+const (
+	IsolationProfile_ISOLATION_PROFILE_UNSPECIFIED IsolationProfile = 0
+	IsolationProfile_ISOLATION_PROFILE_SOLUTION    IsolationProfile = 1
+	IsolationProfile_ISOLATION_PROFILE_COMPILE     IsolationProfile = 2
+	IsolationProfile_ISOLATION_PROFILE_CHECKER     IsolationProfile = 3
+	IsolationProfile_ISOLATION_PROFILE_INTERACTOR  IsolationProfile = 4
+	IsolationProfile_ISOLATION_PROFILE_TRUSTED     IsolationProfile = 5
+)
+
+// Enum value maps for IsolationProfile.
+var (
+	IsolationProfile_name = map[int32]string{
+		0: "ISOLATION_PROFILE_UNSPECIFIED",
+		1: "ISOLATION_PROFILE_SOLUTION",
+		2: "ISOLATION_PROFILE_COMPILE",
+		3: "ISOLATION_PROFILE_CHECKER",
+		4: "ISOLATION_PROFILE_INTERACTOR",
+		5: "ISOLATION_PROFILE_TRUSTED",
+	}
+	IsolationProfile_value = map[string]int32{
+		"ISOLATION_PROFILE_UNSPECIFIED": 0,
+		"ISOLATION_PROFILE_SOLUTION":    1,
+		"ISOLATION_PROFILE_COMPILE":     2,
+		"ISOLATION_PROFILE_CHECKER":     3,
+		"ISOLATION_PROFILE_INTERACTOR":  4,
+		"ISOLATION_PROFILE_TRUSTED":     5,
+	}
+)
+
+func (x IsolationProfile) Enum() *IsolationProfile {
+	p := new(IsolationProfile)
+	*p = x
+	return p
+}
+
+func (x IsolationProfile) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (IsolationProfile) Descriptor() protoreflect.EnumDescriptor {
+	return file_Local_proto_enumTypes[0].Descriptor()
+}
+
+func (IsolationProfile) Type() protoreflect.EnumType {
+	return &file_Local_proto_enumTypes[0]
+}
+
+func (x IsolationProfile) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 type BinaryTypeResponse_Win32BinaryType int32
 
 const (
@@ -68,11 +121,11 @@ func (x BinaryTypeResponse_Win32BinaryType) String() string {
 }
 
 func (BinaryTypeResponse_Win32BinaryType) Descriptor() protoreflect.EnumDescriptor {
-	return file_Local_proto_enumTypes[0].Descriptor()
+	return file_Local_proto_enumTypes[1].Descriptor()
 }
 
 func (BinaryTypeResponse_Win32BinaryType) Type() protoreflect.EnumType {
-	return &file_Local_proto_enumTypes[0]
+	return &file_Local_proto_enumTypes[1]
 }
 
 func (x BinaryTypeResponse_Win32BinaryType) Number() protoreflect.EnumNumber {
@@ -152,6 +205,91 @@ func (b0 LocalEnvironment_builder) Build() *LocalEnvironment {
 	return m0
 }
 
+type StageFile struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Source      string                 `protobuf:"bytes,1,opt,name=source"`
+	xxx_hidden_Destination string                 `protobuf:"bytes,2,opt,name=destination"`
+	xxx_hidden_ReadOnly    bool                   `protobuf:"varint,3,opt,name=read_only,json=readOnly"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *StageFile) Reset() {
+	*x = StageFile{}
+	mi := &file_Local_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StageFile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StageFile) ProtoMessage() {}
+
+func (x *StageFile) ProtoReflect() protoreflect.Message {
+	mi := &file_Local_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StageFile) GetSource() string {
+	if x != nil {
+		return x.xxx_hidden_Source
+	}
+	return ""
+}
+
+func (x *StageFile) GetDestination() string {
+	if x != nil {
+		return x.xxx_hidden_Destination
+	}
+	return ""
+}
+
+func (x *StageFile) GetReadOnly() bool {
+	if x != nil {
+		return x.xxx_hidden_ReadOnly
+	}
+	return false
+}
+
+func (x *StageFile) SetSource(v string) {
+	x.xxx_hidden_Source = v
+}
+
+func (x *StageFile) SetDestination(v string) {
+	x.xxx_hidden_Destination = v
+}
+
+func (x *StageFile) SetReadOnly(v bool) {
+	x.xxx_hidden_ReadOnly = v
+}
+
+type StageFile_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Source      string
+	Destination string
+	ReadOnly    bool
+}
+
+func (b0 StageFile_builder) Build() *StageFile {
+	m0 := &StageFile{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Source = b.Source
+	x.xxx_hidden_Destination = b.Destination
+	x.xxx_hidden_ReadOnly = b.ReadOnly
+	return m0
+}
+
 type LocalExecutionParameters struct {
 	state                            protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_ApplicationName       string                 `protobuf:"bytes,1,opt,name=application_name,json=applicationName"`
@@ -172,13 +310,19 @@ type LocalExecutionParameters struct {
 	xxx_hidden_CommandLineParameters []string               `protobuf:"bytes,16,rep,name=command_line_parameters,json=commandLineParameters"`
 	xxx_hidden_SandboxId             string                 `protobuf:"bytes,17,opt,name=sandbox_id,json=sandboxId"`
 	xxx_hidden_JoinStdoutStderr      bool                   `protobuf:"varint,18,opt,name=join_stdout_stderr,json=joinStdoutStderr"`
+	xxx_hidden_IsolationProfile      IsolationProfile       `protobuf:"varint,21,opt,name=isolation_profile,json=isolationProfile,enum=contester.proto.IsolationProfile"`
+	xxx_hidden_StageFiles            *[]*StageFile          `protobuf:"bytes,22,rep,name=stage_files,json=stageFiles"`
+	xxx_hidden_ReadOnlyInputs        []string               `protobuf:"bytes,23,rep,name=read_only_inputs,json=readOnlyInputs"`
+	xxx_hidden_MaxDiskWriteBytes     uint64                 `protobuf:"varint,24,opt,name=max_disk_write_bytes,json=maxDiskWriteBytes"`
+	xxx_hidden_MaxSandboxFiles       uint64                 `protobuf:"varint,25,opt,name=max_sandbox_files,json=maxSandboxFiles"`
+	xxx_hidden_AllowNetwork          bool                   `protobuf:"varint,26,opt,name=allow_network,json=allowNetwork"`
 	unknownFields                    protoimpl.UnknownFields
 	sizeCache                        protoimpl.SizeCache
 }
 
 func (x *LocalExecutionParameters) Reset() {
 	*x = LocalExecutionParameters{}
-	mi := &file_Local_proto_msgTypes[1]
+	mi := &file_Local_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -190,7 +334,7 @@ func (x *LocalExecutionParameters) String() string {
 func (*LocalExecutionParameters) ProtoMessage() {}
 
 func (x *LocalExecutionParameters) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[1]
+	mi := &file_Local_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -327,6 +471,50 @@ func (x *LocalExecutionParameters) GetJoinStdoutStderr() bool {
 	return false
 }
 
+func (x *LocalExecutionParameters) GetIsolationProfile() IsolationProfile {
+	if x != nil {
+		return x.xxx_hidden_IsolationProfile
+	}
+	return IsolationProfile_ISOLATION_PROFILE_UNSPECIFIED
+}
+
+func (x *LocalExecutionParameters) GetStageFiles() []*StageFile {
+	if x != nil {
+		if x.xxx_hidden_StageFiles != nil {
+			return *x.xxx_hidden_StageFiles
+		}
+	}
+	return nil
+}
+
+func (x *LocalExecutionParameters) GetReadOnlyInputs() []string {
+	if x != nil {
+		return x.xxx_hidden_ReadOnlyInputs
+	}
+	return nil
+}
+
+func (x *LocalExecutionParameters) GetMaxDiskWriteBytes() uint64 {
+	if x != nil {
+		return x.xxx_hidden_MaxDiskWriteBytes
+	}
+	return 0
+}
+
+func (x *LocalExecutionParameters) GetMaxSandboxFiles() uint64 {
+	if x != nil {
+		return x.xxx_hidden_MaxSandboxFiles
+	}
+	return 0
+}
+
+func (x *LocalExecutionParameters) GetAllowNetwork() bool {
+	if x != nil {
+		return x.xxx_hidden_AllowNetwork
+	}
+	return false
+}
+
 func (x *LocalExecutionParameters) SetApplicationName(v string) {
 	x.xxx_hidden_ApplicationName = v
 }
@@ -399,6 +587,30 @@ func (x *LocalExecutionParameters) SetJoinStdoutStderr(v bool) {
 	x.xxx_hidden_JoinStdoutStderr = v
 }
 
+func (x *LocalExecutionParameters) SetIsolationProfile(v IsolationProfile) {
+	x.xxx_hidden_IsolationProfile = v
+}
+
+func (x *LocalExecutionParameters) SetStageFiles(v []*StageFile) {
+	x.xxx_hidden_StageFiles = &v
+}
+
+func (x *LocalExecutionParameters) SetReadOnlyInputs(v []string) {
+	x.xxx_hidden_ReadOnlyInputs = v
+}
+
+func (x *LocalExecutionParameters) SetMaxDiskWriteBytes(v uint64) {
+	x.xxx_hidden_MaxDiskWriteBytes = v
+}
+
+func (x *LocalExecutionParameters) SetMaxSandboxFiles(v uint64) {
+	x.xxx_hidden_MaxSandboxFiles = v
+}
+
+func (x *LocalExecutionParameters) SetAllowNetwork(v bool) {
+	x.xxx_hidden_AllowNetwork = v
+}
+
 func (x *LocalExecutionParameters) HasEnvironment() bool {
 	if x == nil {
 		return false
@@ -464,6 +676,12 @@ type LocalExecutionParameters_builder struct {
 	CommandLineParameters []string
 	SandboxId             string
 	JoinStdoutStderr      bool
+	IsolationProfile      IsolationProfile
+	StageFiles            []*StageFile
+	ReadOnlyInputs        []string
+	MaxDiskWriteBytes     uint64
+	MaxSandboxFiles       uint64
+	AllowNetwork          bool
 }
 
 func (b0 LocalExecutionParameters_builder) Build() *LocalExecutionParameters {
@@ -488,6 +706,12 @@ func (b0 LocalExecutionParameters_builder) Build() *LocalExecutionParameters {
 	x.xxx_hidden_CommandLineParameters = b.CommandLineParameters
 	x.xxx_hidden_SandboxId = b.SandboxId
 	x.xxx_hidden_JoinStdoutStderr = b.JoinStdoutStderr
+	x.xxx_hidden_IsolationProfile = b.IsolationProfile
+	x.xxx_hidden_StageFiles = &b.StageFiles
+	x.xxx_hidden_ReadOnlyInputs = b.ReadOnlyInputs
+	x.xxx_hidden_MaxDiskWriteBytes = b.MaxDiskWriteBytes
+	x.xxx_hidden_MaxSandboxFiles = b.MaxSandboxFiles
+	x.xxx_hidden_AllowNetwork = b.AllowNetwork
 	return m0
 }
 
@@ -501,7 +725,7 @@ type LocalExecuteConnected struct {
 
 func (x *LocalExecuteConnected) Reset() {
 	*x = LocalExecuteConnected{}
-	mi := &file_Local_proto_msgTypes[2]
+	mi := &file_Local_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -513,7 +737,7 @@ func (x *LocalExecuteConnected) String() string {
 func (*LocalExecuteConnected) ProtoMessage() {}
 
 func (x *LocalExecuteConnected) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[2]
+	mi := &file_Local_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -602,7 +826,7 @@ type LocalExecutionResult struct {
 
 func (x *LocalExecutionResult) Reset() {
 	*x = LocalExecutionResult{}
-	mi := &file_Local_proto_msgTypes[3]
+	mi := &file_Local_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -614,7 +838,7 @@ func (x *LocalExecutionResult) String() string {
 func (*LocalExecutionResult) ProtoMessage() {}
 
 func (x *LocalExecutionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[3]
+	mi := &file_Local_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -821,7 +1045,7 @@ type LocalExecuteConnectedResult struct {
 
 func (x *LocalExecuteConnectedResult) Reset() {
 	*x = LocalExecuteConnectedResult{}
-	mi := &file_Local_proto_msgTypes[4]
+	mi := &file_Local_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -833,7 +1057,7 @@ func (x *LocalExecuteConnectedResult) String() string {
 func (*LocalExecuteConnectedResult) ProtoMessage() {}
 
 func (x *LocalExecuteConnectedResult) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[4]
+	mi := &file_Local_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -914,7 +1138,7 @@ type LocalExecution struct {
 
 func (x *LocalExecution) Reset() {
 	*x = LocalExecution{}
-	mi := &file_Local_proto_msgTypes[5]
+	mi := &file_Local_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -926,7 +1150,7 @@ func (x *LocalExecution) String() string {
 func (*LocalExecution) ProtoMessage() {}
 
 func (x *LocalExecution) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[5]
+	mi := &file_Local_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1006,7 +1230,7 @@ type BinaryTypeRequest struct {
 
 func (x *BinaryTypeRequest) Reset() {
 	*x = BinaryTypeRequest{}
-	mi := &file_Local_proto_msgTypes[6]
+	mi := &file_Local_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1018,7 +1242,7 @@ func (x *BinaryTypeRequest) String() string {
 func (*BinaryTypeRequest) ProtoMessage() {}
 
 func (x *BinaryTypeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[6]
+	mi := &file_Local_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1064,7 +1288,7 @@ type BinaryTypeResponse struct {
 
 func (x *BinaryTypeResponse) Reset() {
 	*x = BinaryTypeResponse{}
-	mi := &file_Local_proto_msgTypes[7]
+	mi := &file_Local_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1076,7 +1300,7 @@ func (x *BinaryTypeResponse) String() string {
 func (*BinaryTypeResponse) ProtoMessage() {}
 
 func (x *BinaryTypeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[7]
+	mi := &file_Local_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1134,7 +1358,7 @@ type ClearSandboxRequest struct {
 
 func (x *ClearSandboxRequest) Reset() {
 	*x = ClearSandboxRequest{}
-	mi := &file_Local_proto_msgTypes[8]
+	mi := &file_Local_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1146,7 +1370,7 @@ func (x *ClearSandboxRequest) String() string {
 func (*ClearSandboxRequest) ProtoMessage() {}
 
 func (x *ClearSandboxRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[8]
+	mi := &file_Local_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1191,7 +1415,7 @@ type IdentifyRequest struct {
 
 func (x *IdentifyRequest) Reset() {
 	*x = IdentifyRequest{}
-	mi := &file_Local_proto_msgTypes[9]
+	mi := &file_Local_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1203,7 +1427,7 @@ func (x *IdentifyRequest) String() string {
 func (*IdentifyRequest) ProtoMessage() {}
 
 func (x *IdentifyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[9]
+	mi := &file_Local_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1249,7 +1473,7 @@ type SandboxLocations struct {
 
 func (x *SandboxLocations) Reset() {
 	*x = SandboxLocations{}
-	mi := &file_Local_proto_msgTypes[10]
+	mi := &file_Local_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1261,7 +1485,7 @@ func (x *SandboxLocations) String() string {
 func (*SandboxLocations) ProtoMessage() {}
 
 func (x *SandboxLocations) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[10]
+	mi := &file_Local_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1323,7 +1547,7 @@ type HardwareInfo struct {
 
 func (x *HardwareInfo) Reset() {
 	*x = HardwareInfo{}
-	mi := &file_Local_proto_msgTypes[11]
+	mi := &file_Local_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1335,7 +1559,7 @@ func (x *HardwareInfo) String() string {
 func (*HardwareInfo) ProtoMessage() {}
 
 func (x *HardwareInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[11]
+	mi := &file_Local_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1435,13 +1659,14 @@ type IdentifyResponse struct {
 	xxx_hidden_Hardware        *HardwareInfo          `protobuf:"bytes,8,opt,name=hardware"`
 	xxx_hidden_InvokerLanguage string                 `protobuf:"bytes,9,opt,name=invoker_language,json=invokerLanguage"`
 	xxx_hidden_InvokerVersion  string                 `protobuf:"bytes,10,opt,name=invoker_version,json=invokerVersion"`
+	xxx_hidden_Capabilities    []string               `protobuf:"bytes,11,rep,name=capabilities"`
 	unknownFields              protoimpl.UnknownFields
 	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *IdentifyResponse) Reset() {
 	*x = IdentifyResponse{}
-	mi := &file_Local_proto_msgTypes[12]
+	mi := &file_Local_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1453,7 +1678,7 @@ func (x *IdentifyResponse) String() string {
 func (*IdentifyResponse) ProtoMessage() {}
 
 func (x *IdentifyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[12]
+	mi := &file_Local_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1536,6 +1761,13 @@ func (x *IdentifyResponse) GetInvokerVersion() string {
 	return ""
 }
 
+func (x *IdentifyResponse) GetCapabilities() []string {
+	if x != nil {
+		return x.xxx_hidden_Capabilities
+	}
+	return nil
+}
+
 func (x *IdentifyResponse) SetInvokerId(v string) {
 	x.xxx_hidden_InvokerId = v
 }
@@ -1576,6 +1808,10 @@ func (x *IdentifyResponse) SetInvokerVersion(v string) {
 	x.xxx_hidden_InvokerVersion = v
 }
 
+func (x *IdentifyResponse) SetCapabilities(v []string) {
+	x.xxx_hidden_Capabilities = v
+}
+
 func (x *IdentifyResponse) HasEnvironment() bool {
 	if x == nil {
 		return false
@@ -1611,6 +1847,7 @@ type IdentifyResponse_builder struct {
 	Hardware        *HardwareInfo
 	InvokerLanguage string
 	InvokerVersion  string
+	Capabilities    []string
 }
 
 func (b0 IdentifyResponse_builder) Build() *IdentifyResponse {
@@ -1627,6 +1864,7 @@ func (b0 IdentifyResponse_builder) Build() *IdentifyResponse {
 	x.xxx_hidden_Hardware = b.Hardware
 	x.xxx_hidden_InvokerLanguage = b.InvokerLanguage
 	x.xxx_hidden_InvokerVersion = b.InvokerVersion
+	x.xxx_hidden_Capabilities = b.Capabilities
 	return m0
 }
 
@@ -1642,7 +1880,7 @@ type FileStat struct {
 
 func (x *FileStat) Reset() {
 	*x = FileStat{}
-	mi := &file_Local_proto_msgTypes[13]
+	mi := &file_Local_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1654,7 +1892,7 @@ func (x *FileStat) String() string {
 func (*FileStat) ProtoMessage() {}
 
 func (x *FileStat) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[13]
+	mi := &file_Local_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1741,7 +1979,7 @@ type StatRequest struct {
 
 func (x *StatRequest) Reset() {
 	*x = StatRequest{}
-	mi := &file_Local_proto_msgTypes[14]
+	mi := &file_Local_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1753,7 +1991,7 @@ func (x *StatRequest) String() string {
 func (*StatRequest) ProtoMessage() {}
 
 func (x *StatRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[14]
+	mi := &file_Local_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1837,7 +2075,7 @@ type FileStats struct {
 
 func (x *FileStats) Reset() {
 	*x = FileStats{}
-	mi := &file_Local_proto_msgTypes[15]
+	mi := &file_Local_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1849,7 +2087,7 @@ func (x *FileStats) String() string {
 func (*FileStats) ProtoMessage() {}
 
 func (x *FileStats) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[15]
+	mi := &file_Local_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1896,7 +2134,7 @@ type GetRequest struct {
 
 func (x *GetRequest) Reset() {
 	*x = GetRequest{}
-	mi := &file_Local_proto_msgTypes[16]
+	mi := &file_Local_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1908,7 +2146,7 @@ func (x *GetRequest) String() string {
 func (*GetRequest) ProtoMessage() {}
 
 func (x *GetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[16]
+	mi := &file_Local_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1952,7 +2190,7 @@ type EmptyMessage struct {
 
 func (x *EmptyMessage) Reset() {
 	*x = EmptyMessage{}
-	mi := &file_Local_proto_msgTypes[17]
+	mi := &file_Local_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1964,7 +2202,7 @@ func (x *EmptyMessage) String() string {
 func (*EmptyMessage) ProtoMessage() {}
 
 func (x *EmptyMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[17]
+	mi := &file_Local_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2001,7 +2239,7 @@ type CopyOperation struct {
 
 func (x *CopyOperation) Reset() {
 	*x = CopyOperation{}
-	mi := &file_Local_proto_msgTypes[18]
+	mi := &file_Local_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2013,7 +2251,7 @@ func (x *CopyOperation) String() string {
 func (*CopyOperation) ProtoMessage() {}
 
 func (x *CopyOperation) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[18]
+	mi := &file_Local_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2124,7 +2362,7 @@ type CopyOperations struct {
 
 func (x *CopyOperations) Reset() {
 	*x = CopyOperations{}
-	mi := &file_Local_proto_msgTypes[19]
+	mi := &file_Local_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2136,7 +2374,7 @@ func (x *CopyOperations) String() string {
 func (*CopyOperations) ProtoMessage() {}
 
 func (x *CopyOperations) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[19]
+	mi := &file_Local_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2197,7 +2435,7 @@ type NamePair struct {
 
 func (x *NamePair) Reset() {
 	*x = NamePair{}
-	mi := &file_Local_proto_msgTypes[20]
+	mi := &file_Local_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2209,7 +2447,7 @@ func (x *NamePair) String() string {
 func (*NamePair) ProtoMessage() {}
 
 func (x *NamePair) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[20]
+	mi := &file_Local_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2268,7 +2506,7 @@ type RepeatedNamePairEntries struct {
 
 func (x *RepeatedNamePairEntries) Reset() {
 	*x = RepeatedNamePairEntries{}
-	mi := &file_Local_proto_msgTypes[21]
+	mi := &file_Local_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2280,7 +2518,7 @@ func (x *RepeatedNamePairEntries) String() string {
 func (*RepeatedNamePairEntries) ProtoMessage() {}
 
 func (x *RepeatedNamePairEntries) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[21]
+	mi := &file_Local_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2340,7 +2578,7 @@ type RepeatedStringEntries struct {
 
 func (x *RepeatedStringEntries) Reset() {
 	*x = RepeatedStringEntries{}
-	mi := &file_Local_proto_msgTypes[22]
+	mi := &file_Local_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2352,7 +2590,7 @@ func (x *RepeatedStringEntries) String() string {
 func (*RepeatedStringEntries) ProtoMessage() {}
 
 func (x *RepeatedStringEntries) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[22]
+	mi := &file_Local_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2399,7 +2637,7 @@ type LocalEnvironment_Variable struct {
 
 func (x *LocalEnvironment_Variable) Reset() {
 	*x = LocalEnvironment_Variable{}
-	mi := &file_Local_proto_msgTypes[23]
+	mi := &file_Local_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2411,7 +2649,7 @@ func (x *LocalEnvironment_Variable) String() string {
 func (*LocalEnvironment_Variable) ProtoMessage() {}
 
 func (x *LocalEnvironment_Variable) ProtoReflect() protoreflect.Message {
-	mi := &file_Local_proto_msgTypes[23]
+	mi := &file_Local_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2484,7 +2722,11 @@ const file_Local_proto_rawDesc = "" +
 	"\bVariable\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value\x12\x16\n" +
-	"\x06expand\x18\x03 \x01(\bR\x06expand\"\xd8\x06\n" +
+	"\x06expand\x18\x03 \x01(\bR\x06expand\"b\n" +
+	"\tStageFile\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12 \n" +
+	"\vdestination\x18\x02 \x01(\tR\vdestination\x12\x1b\n" +
+	"\tread_only\x18\x03 \x01(\bR\breadOnly\"\x91\t\n" +
 	"\x18LocalExecutionParameters\x12)\n" +
 	"\x10application_name\x18\x01 \x01(\tR\x0fapplicationName\x12!\n" +
 	"\fcommand_line\x18\x02 \x01(\tR\vcommandLine\x12+\n" +
@@ -2506,7 +2748,14 @@ const file_Local_proto_rawDesc = "" +
 	"\x17command_line_parameters\x18\x10 \x03(\tR\x15commandLineParameters\x12\x1d\n" +
 	"\n" +
 	"sandbox_id\x18\x11 \x01(\tR\tsandboxId\x12,\n" +
-	"\x12join_stdout_stderr\x18\x12 \x01(\bR\x10joinStdoutStderr\"\x9b\x01\n" +
+	"\x12join_stdout_stderr\x18\x12 \x01(\bR\x10joinStdoutStderr\x12N\n" +
+	"\x11isolation_profile\x18\x15 \x01(\x0e2!.contester.proto.IsolationProfileR\x10isolationProfile\x12;\n" +
+	"\vstage_files\x18\x16 \x03(\v2\x1a.contester.proto.StageFileR\n" +
+	"stageFiles\x12(\n" +
+	"\x10read_only_inputs\x18\x17 \x03(\tR\x0ereadOnlyInputs\x12/\n" +
+	"\x14max_disk_write_bytes\x18\x18 \x01(\x04R\x11maxDiskWriteBytes\x12*\n" +
+	"\x11max_sandbox_files\x18\x19 \x01(\x04R\x0fmaxSandboxFiles\x12#\n" +
+	"\rallow_network\x18\x1a \x01(\bR\fallowNetwork\"\x9b\x01\n" +
 	"\x15LocalExecuteConnected\x12?\n" +
 	"\x05first\x18\x01 \x01(\v2).contester.proto.LocalExecutionParametersR\x05first\x12A\n" +
 	"\x06second\x18\x02 \x01(\v2).contester.proto.LocalExecutionParametersR\x06second\"\xa7\x03\n" +
@@ -2559,7 +2808,7 @@ const file_Local_proto_rawDesc = "" +
 	"\tcpu_cores\x18\x03 \x01(\rR\bcpuCores\x12\x1f\n" +
 	"\vcpu_threads\x18\x04 \x01(\rR\n" +
 	"cpuThreads\x12\x1b\n" +
-	"\tram_bytes\x18\x05 \x01(\x04R\bramBytes\"\xc3\x03\n" +
+	"\tram_bytes\x18\x05 \x01(\x04R\bramBytes\"\xe7\x03\n" +
 	"\x10IdentifyResponse\x12\x1d\n" +
 	"\n" +
 	"invoker_id\x18\x01 \x01(\tR\tinvokerId\x12?\n" +
@@ -2572,7 +2821,8 @@ const file_Local_proto_rawDesc = "" +
 	"\bhardware\x18\b \x01(\v2\x1d.contester.proto.HardwareInfoR\bhardware\x12)\n" +
 	"\x10invoker_language\x18\t \x01(\tR\x0finvokerLanguage\x12'\n" +
 	"\x0finvoker_version\x18\n" +
-	" \x01(\tR\x0einvokerVersion\"q\n" +
+	" \x01(\tR\x0einvokerVersion\x12\"\n" +
+	"\fcapabilities\x18\v \x03(\tR\fcapabilities\"q\n" +
 	"\bFileStat\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12!\n" +
 	"\fis_directory\x18\x02 \x01(\bR\visDirectory\x12\x12\n" +
@@ -2610,70 +2860,81 @@ const file_Local_proto_rawDesc = "" +
 	"\n" +
 	"sandbox_id\x18\x02 \x01(\tR\tsandboxId\"1\n" +
 	"\x15RepeatedStringEntries\x12\x18\n" +
-	"\aentries\x18\x01 \x03(\tR\aentriesB[\n" +
+	"\aentries\x18\x01 \x03(\tR\aentries*\xd4\x01\n" +
+	"\x10IsolationProfile\x12!\n" +
+	"\x1dISOLATION_PROFILE_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\x1aISOLATION_PROFILE_SOLUTION\x10\x01\x12\x1d\n" +
+	"\x19ISOLATION_PROFILE_COMPILE\x10\x02\x12\x1d\n" +
+	"\x19ISOLATION_PROFILE_CHECKER\x10\x03\x12 \n" +
+	"\x1cISOLATION_PROFILE_INTERACTOR\x10\x04\x12\x1d\n" +
+	"\x19ISOLATION_PROFILE_TRUSTED\x10\x05B[\n" +
 	"\x1corg.stingray.contester.protoZ+github.com/contester/runlib/contester_proto\x92\x03\r\xd2>\x02\x10\x02\b\x02\x10\x01 \x020\x01b\beditionsp\xe8\a"
 
-var file_Local_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_Local_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_Local_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_Local_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_Local_proto_goTypes = []any{
-	(BinaryTypeResponse_Win32BinaryType)(0), // 0: contester.proto.BinaryTypeResponse.Win32BinaryType
-	(*LocalEnvironment)(nil),                // 1: contester.proto.LocalEnvironment
-	(*LocalExecutionParameters)(nil),        // 2: contester.proto.LocalExecutionParameters
-	(*LocalExecuteConnected)(nil),           // 3: contester.proto.LocalExecuteConnected
-	(*LocalExecutionResult)(nil),            // 4: contester.proto.LocalExecutionResult
-	(*LocalExecuteConnectedResult)(nil),     // 5: contester.proto.LocalExecuteConnectedResult
-	(*LocalExecution)(nil),                  // 6: contester.proto.LocalExecution
-	(*BinaryTypeRequest)(nil),               // 7: contester.proto.BinaryTypeRequest
-	(*BinaryTypeResponse)(nil),              // 8: contester.proto.BinaryTypeResponse
-	(*ClearSandboxRequest)(nil),             // 9: contester.proto.ClearSandboxRequest
-	(*IdentifyRequest)(nil),                 // 10: contester.proto.IdentifyRequest
-	(*SandboxLocations)(nil),                // 11: contester.proto.SandboxLocations
-	(*HardwareInfo)(nil),                    // 12: contester.proto.HardwareInfo
-	(*IdentifyResponse)(nil),                // 13: contester.proto.IdentifyResponse
-	(*FileStat)(nil),                        // 14: contester.proto.FileStat
-	(*StatRequest)(nil),                     // 15: contester.proto.StatRequest
-	(*FileStats)(nil),                       // 16: contester.proto.FileStats
-	(*GetRequest)(nil),                      // 17: contester.proto.GetRequest
-	(*EmptyMessage)(nil),                    // 18: contester.proto.EmptyMessage
-	(*CopyOperation)(nil),                   // 19: contester.proto.CopyOperation
-	(*CopyOperations)(nil),                  // 20: contester.proto.CopyOperations
-	(*NamePair)(nil),                        // 21: contester.proto.NamePair
-	(*RepeatedNamePairEntries)(nil),         // 22: contester.proto.RepeatedNamePairEntries
-	(*RepeatedStringEntries)(nil),           // 23: contester.proto.RepeatedStringEntries
-	(*LocalEnvironment_Variable)(nil),       // 24: contester.proto.LocalEnvironment.Variable
-	(*RedirectParameters)(nil),              // 25: contester.proto.RedirectParameters
-	(*ExecutionResultFlags)(nil),            // 26: contester.proto.ExecutionResultFlags
-	(*ExecutionResultTime)(nil),             // 27: contester.proto.ExecutionResultTime
-	(*Blob)(nil),                            // 28: contester.proto.Blob
+	(IsolationProfile)(0),                   // 0: contester.proto.IsolationProfile
+	(BinaryTypeResponse_Win32BinaryType)(0), // 1: contester.proto.BinaryTypeResponse.Win32BinaryType
+	(*LocalEnvironment)(nil),                // 2: contester.proto.LocalEnvironment
+	(*StageFile)(nil),                       // 3: contester.proto.StageFile
+	(*LocalExecutionParameters)(nil),        // 4: contester.proto.LocalExecutionParameters
+	(*LocalExecuteConnected)(nil),           // 5: contester.proto.LocalExecuteConnected
+	(*LocalExecutionResult)(nil),            // 6: contester.proto.LocalExecutionResult
+	(*LocalExecuteConnectedResult)(nil),     // 7: contester.proto.LocalExecuteConnectedResult
+	(*LocalExecution)(nil),                  // 8: contester.proto.LocalExecution
+	(*BinaryTypeRequest)(nil),               // 9: contester.proto.BinaryTypeRequest
+	(*BinaryTypeResponse)(nil),              // 10: contester.proto.BinaryTypeResponse
+	(*ClearSandboxRequest)(nil),             // 11: contester.proto.ClearSandboxRequest
+	(*IdentifyRequest)(nil),                 // 12: contester.proto.IdentifyRequest
+	(*SandboxLocations)(nil),                // 13: contester.proto.SandboxLocations
+	(*HardwareInfo)(nil),                    // 14: contester.proto.HardwareInfo
+	(*IdentifyResponse)(nil),                // 15: contester.proto.IdentifyResponse
+	(*FileStat)(nil),                        // 16: contester.proto.FileStat
+	(*StatRequest)(nil),                     // 17: contester.proto.StatRequest
+	(*FileStats)(nil),                       // 18: contester.proto.FileStats
+	(*GetRequest)(nil),                      // 19: contester.proto.GetRequest
+	(*EmptyMessage)(nil),                    // 20: contester.proto.EmptyMessage
+	(*CopyOperation)(nil),                   // 21: contester.proto.CopyOperation
+	(*CopyOperations)(nil),                  // 22: contester.proto.CopyOperations
+	(*NamePair)(nil),                        // 23: contester.proto.NamePair
+	(*RepeatedNamePairEntries)(nil),         // 24: contester.proto.RepeatedNamePairEntries
+	(*RepeatedStringEntries)(nil),           // 25: contester.proto.RepeatedStringEntries
+	(*LocalEnvironment_Variable)(nil),       // 26: contester.proto.LocalEnvironment.Variable
+	(*RedirectParameters)(nil),              // 27: contester.proto.RedirectParameters
+	(*ExecutionResultFlags)(nil),            // 28: contester.proto.ExecutionResultFlags
+	(*ExecutionResultTime)(nil),             // 29: contester.proto.ExecutionResultTime
+	(*Blob)(nil),                            // 30: contester.proto.Blob
 }
 var file_Local_proto_depIdxs = []int32{
-	24, // 0: contester.proto.LocalEnvironment.variable:type_name -> contester.proto.LocalEnvironment.Variable
-	1,  // 1: contester.proto.LocalExecutionParameters.environment:type_name -> contester.proto.LocalEnvironment
-	25, // 2: contester.proto.LocalExecutionParameters.std_in:type_name -> contester.proto.RedirectParameters
-	25, // 3: contester.proto.LocalExecutionParameters.std_out:type_name -> contester.proto.RedirectParameters
-	25, // 4: contester.proto.LocalExecutionParameters.std_err:type_name -> contester.proto.RedirectParameters
-	2,  // 5: contester.proto.LocalExecuteConnected.first:type_name -> contester.proto.LocalExecutionParameters
-	2,  // 6: contester.proto.LocalExecuteConnected.second:type_name -> contester.proto.LocalExecutionParameters
-	26, // 7: contester.proto.LocalExecutionResult.flags:type_name -> contester.proto.ExecutionResultFlags
-	27, // 8: contester.proto.LocalExecutionResult.time:type_name -> contester.proto.ExecutionResultTime
-	28, // 9: contester.proto.LocalExecutionResult.std_out:type_name -> contester.proto.Blob
-	28, // 10: contester.proto.LocalExecutionResult.std_err:type_name -> contester.proto.Blob
-	4,  // 11: contester.proto.LocalExecuteConnectedResult.first:type_name -> contester.proto.LocalExecutionResult
-	4,  // 12: contester.proto.LocalExecuteConnectedResult.second:type_name -> contester.proto.LocalExecutionResult
-	2,  // 13: contester.proto.LocalExecution.parameters:type_name -> contester.proto.LocalExecutionParameters
-	4,  // 14: contester.proto.LocalExecution.result:type_name -> contester.proto.LocalExecutionResult
-	0,  // 15: contester.proto.BinaryTypeResponse.result:type_name -> contester.proto.BinaryTypeResponse.Win32BinaryType
-	11, // 16: contester.proto.IdentifyResponse.sandboxes:type_name -> contester.proto.SandboxLocations
-	1,  // 17: contester.proto.IdentifyResponse.environment:type_name -> contester.proto.LocalEnvironment
-	12, // 18: contester.proto.IdentifyResponse.hardware:type_name -> contester.proto.HardwareInfo
-	14, // 19: contester.proto.FileStats.entries:type_name -> contester.proto.FileStat
-	19, // 20: contester.proto.CopyOperations.entries:type_name -> contester.proto.CopyOperation
-	21, // 21: contester.proto.RepeatedNamePairEntries.entries:type_name -> contester.proto.NamePair
-	22, // [22:22] is the sub-list for method output_type
-	22, // [22:22] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	26, // 0: contester.proto.LocalEnvironment.variable:type_name -> contester.proto.LocalEnvironment.Variable
+	2,  // 1: contester.proto.LocalExecutionParameters.environment:type_name -> contester.proto.LocalEnvironment
+	27, // 2: contester.proto.LocalExecutionParameters.std_in:type_name -> contester.proto.RedirectParameters
+	27, // 3: contester.proto.LocalExecutionParameters.std_out:type_name -> contester.proto.RedirectParameters
+	27, // 4: contester.proto.LocalExecutionParameters.std_err:type_name -> contester.proto.RedirectParameters
+	0,  // 5: contester.proto.LocalExecutionParameters.isolation_profile:type_name -> contester.proto.IsolationProfile
+	3,  // 6: contester.proto.LocalExecutionParameters.stage_files:type_name -> contester.proto.StageFile
+	4,  // 7: contester.proto.LocalExecuteConnected.first:type_name -> contester.proto.LocalExecutionParameters
+	4,  // 8: contester.proto.LocalExecuteConnected.second:type_name -> contester.proto.LocalExecutionParameters
+	28, // 9: contester.proto.LocalExecutionResult.flags:type_name -> contester.proto.ExecutionResultFlags
+	29, // 10: contester.proto.LocalExecutionResult.time:type_name -> contester.proto.ExecutionResultTime
+	30, // 11: contester.proto.LocalExecutionResult.std_out:type_name -> contester.proto.Blob
+	30, // 12: contester.proto.LocalExecutionResult.std_err:type_name -> contester.proto.Blob
+	6,  // 13: contester.proto.LocalExecuteConnectedResult.first:type_name -> contester.proto.LocalExecutionResult
+	6,  // 14: contester.proto.LocalExecuteConnectedResult.second:type_name -> contester.proto.LocalExecutionResult
+	4,  // 15: contester.proto.LocalExecution.parameters:type_name -> contester.proto.LocalExecutionParameters
+	6,  // 16: contester.proto.LocalExecution.result:type_name -> contester.proto.LocalExecutionResult
+	1,  // 17: contester.proto.BinaryTypeResponse.result:type_name -> contester.proto.BinaryTypeResponse.Win32BinaryType
+	13, // 18: contester.proto.IdentifyResponse.sandboxes:type_name -> contester.proto.SandboxLocations
+	2,  // 19: contester.proto.IdentifyResponse.environment:type_name -> contester.proto.LocalEnvironment
+	14, // 20: contester.proto.IdentifyResponse.hardware:type_name -> contester.proto.HardwareInfo
+	16, // 21: contester.proto.FileStats.entries:type_name -> contester.proto.FileStat
+	21, // 22: contester.proto.CopyOperations.entries:type_name -> contester.proto.CopyOperation
+	23, // 23: contester.proto.RepeatedNamePairEntries.entries:type_name -> contester.proto.NamePair
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_Local_proto_init() }
@@ -2688,8 +2949,8 @@ func file_Local_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_Local_proto_rawDesc), len(file_Local_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   24,
+			NumEnums:      2,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -42,6 +42,11 @@ message ExecutionResultFlags {
     bool kernel_time_limit_hit = 14;
     bool kernel_time_limit_hit_post = 15;
     bool wall_time_limit_hit = 16;
+    bool wall_time_limit_hit_post = 17;
+    bool process_limit_hit_post = 18;
+    bool disk_write_limit_hit = 19;
+    bool file_count_limit_hit = 20;
+    bool security_violation = 21;
 };
 
 message ExecutionResultTime {
